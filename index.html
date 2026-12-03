@@ -158,14 +158,6 @@
     .news td b { color: var(--text); font-weight: 600; }
 
     /* ───────────── PUBLICATIONS ───────────── */
-    .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.6rem; }
-    .filters button {
-      font: inherit; font-size: .8rem; font-weight: 500; cursor: pointer;
-      padding: .3rem .85rem; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); transition: all .2s;
-    }
-    .filters button:hover { color: var(--text); border-color: var(--mint); }
-    .filters button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
 
     .year { font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--muted); margin: 1.6rem 0 .8rem; letter-spacing: .05em; }
     .year:first-of-type { margin-top: 0; }
@@ -175,7 +167,6 @@
       transition: background .25s;
     }
     .pub:hover { background: var(--bg-soft); }
-    .pub.hidden { display: none; }
     .pub-left { position: relative; }
     .badge {
       display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em; color: #fff;
@@ -359,7 +350,6 @@
         <tr><th>2026</th><td>🏢 Joined <b>LOTTE INNOVATE</b> (AI Service) as an MLOps engineer in Seoul.</td></tr>
         <tr><th>2025</th><td>🎉 <b>B-RIGHT</b> has been accepted to <b>BMVC 2025</b>!</td></tr>
         <tr><th>Jan 2025</th><td>✈️ Started a research visit at the <b>University of Toronto</b> (MIE), collaborating with Kijiji Canada.</td></tr>
-        <tr><th>Nov 2024</th><td>📚 Course TA for <b>Upstage BoostCamp AI Tech 7기</b> — CV Recent Trends.</td></tr>
         <tr><th>2023</th><td>🎉 <b>HairNeRF</b> has been accepted to <b>ICCV 2023</b>!</td></tr>
         <tr><th>Nov 2022</th><td>🏢 Joined <b>NAVER CLOVA</b> (Image Vision) as a research intern, working on face landmark &amp; detection.</td></tr>
         <tr><th>Jun 2022</th><td>🏢 Joined <b>Smilegate AI Membership</b> (2기) as an AI Creator, leading the selective facial attribute transfer team.</td></tr>
@@ -370,17 +360,8 @@
     <section id="publications" class="fade">
       <h2 class="section-title"><span class="dot" style="background:var(--mint)"></span>Selected Publications</h2>
 
-      <div class="filters" id="filters">
-        <button class="on" data-f="all">Show all</button>
-        <button data-f="multimodal">Multimodal</button>
-        <button data-f="benchmark">Benchmark</button>
-        <button data-f="generative">Generative Models</button>
-        <button data-f="hoi">Human-Object Interaction</button>
-        <button data-f="3d">Neural Rendering</button>
-      </div>
-
       <div class="year">2026</div>
-      <article class="pub" data-tags="multimodal benchmark generative">
+      <article class="pub">
         <div class="pub-left">
           <span class="badge b-mint">NeurIPS 2026</span>
           <div class="thumb" aria-hidden="true">
@@ -419,11 +400,17 @@
           <div class="pub-tags">
             <span class="tag t-mint">Multimodal</span><span class="tag t-sky">Audio-Visual</span><span class="tag t-lav">Benchmark</span><span class="tag t-coral">Video Editing</span>
           </div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2609.04253" target="_blank" rel="noopener">Paper</a>
+            <a href="https://lait-cvlab.github.io/AVENUE-project-page/" target="_blank" rel="noopener">Project Page</a>
+            <a href="https://github.com/LAIT-CVLab/AVENUE" target="_blank" rel="noopener">Code</a>
+            <a href="https://huggingface.co/datasets/AVENUE-dataset/AVENUE" target="_blank" rel="noopener">Dataset</a>
+          </div>
         </div>
       </article>
 
       <div class="year">2025</div>
-      <article class="pub" data-tags="benchmark hoi">
+      <article class="pub">
         <div class="pub-left">
           <span class="badge b-lav">BMVC 2025</span>
           <div class="thumb" aria-hidden="true">
@@ -452,11 +439,14 @@
           <div class="pub-tags">
             <span class="tag t-lav">Benchmark</span><span class="tag t-sky">Human-Object Interaction</span><span class="tag t-mint">Evaluation</span>
           </div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2501.16724" target="_blank" rel="noopener">Paper</a>
+          </div>
         </div>
       </article>
 
       <div class="year">2023</div>
-      <article class="pub" data-tags="generative 3d">
+      <article class="pub">
         <div class="pub-left">
           <span class="badge b-coral">ICCV 2023</span>
           <div class="thumb" aria-hidden="true">
@@ -629,24 +619,6 @@
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
-    });
-
-    // Publication tag filter (hides year headers with no visible papers)
-    var buttons = document.querySelectorAll('#filters button');
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        buttons.forEach(function (b) { b.classList.remove('on'); });
-        btn.classList.add('on');
-        var f = btn.dataset.f;
-        document.querySelectorAll('.pub').forEach(function (p) {
-          p.classList.toggle('hidden', f !== 'all' && p.dataset.tags.split(' ').indexOf(f) === -1);
-        });
-        document.querySelectorAll('#publications .year').forEach(function (y) {
-          var el = y.nextElementSibling, any = false;
-          while (el && el.classList.contains('pub')) { if (!el.classList.contains('hidden')) any = true; el = el.nextElementSibling; }
-          y.style.display = any ? '' : 'none';
-        });
-      });
     });
 
     // Fade-in on scroll
